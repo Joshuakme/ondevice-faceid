@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The only permission the SDK needs. It never opens the camera itself (the host binds
+         FaceSession.analyzer to its own CameraX use case), but frames come from the camera, so
+         declaring it here documents the requirement and merges it into the host manifest.
+         The host still has to request it at runtime. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Deliberately NOT stripping INTERNET / ACCESS_NETWORK_STATE here with tools:node="remove":
+         in a library that would be merged into the host app and silently break the host's own
+         networking. The SDK itself makes no network calls; an app that wants to *prove* it is
+         offline (like the demo app) removes those permissions in its own manifest.
+         Likewise, tensorflow-lite-gpu-api has no targetSdkVersion, so the merger implies
+         WRITE/READ_EXTERNAL_STORAGE and READ_PHONE_STATE in the host; the SDK uses none of them
+         and hosts should remove them (see the demo app's manifest). -->
+</manifest>

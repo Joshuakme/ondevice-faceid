@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Third-party model weights: fetch with scripts/download_model.ps1 (not redistributed)
+*.tflite
+
+# Local-only study material (not published)
+docs/prep/
+ml-lab/
+jni-lab/
